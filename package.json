@@ -1,0 +1,16 @@
+{
+  "name": "fiscalia",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "scripts"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "start": "npm run start --workspace=frontend",
+    "ingest": "npm run ingest --workspace=scripts",
+    "migrate": "npm run migrate --workspace=scripts"
+  }
+}

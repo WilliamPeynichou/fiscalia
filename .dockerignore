@@ -1,0 +1,10 @@
+node_modules
+frontend/node_modules
+scripts/node_modules
+.git
+.gitignore
+.env
+.env.local
+frontend/.next
+drizzle
+*.log

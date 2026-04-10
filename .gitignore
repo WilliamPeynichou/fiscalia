@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Environment
+.env
+.env.local
+
+# Build
+drizzle/
+
+# OS
+.DS_Store
+
+# Données locales (skills source — cloner séparément)
+paperasse/

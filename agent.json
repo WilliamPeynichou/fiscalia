@@ -1,0 +1,75 @@
+{
+  "id": "fiscalia",
+  "name": "Fiscalia",
+  "version": "0.1.0",
+  "description": "Mode agent autonome Fiscalia (sans base users) pour la bureaucratie française : comptabilité, fiscalité, droit notarial, commissariat aux comptes et gestion de copropriété.",
+  "author": "fiscalia",
+  "license": "MIT",
+  "language": "fr",
+  "country": "FR",
+  "skills": [
+    {
+      "id": "comptable",
+      "name": "Comptable",
+      "description": "Expert-comptable spécialisé en PCG, TVA, IS, clôture annuelle et liasse fiscale.",
+      "source": "paperasse/comptable/SKILL.md"
+    },
+    {
+      "id": "controleur-fiscal",
+      "name": "Contrôleur Fiscal",
+      "description": "Simule un contrôle fiscal DGFIP sur 8 axes d'analyse.",
+      "source": "paperasse/controleur-fiscal/SKILL.md"
+    },
+    {
+      "id": "commissaire-aux-comptes",
+      "name": "Commissaire aux Comptes",
+      "description": "Audit légal selon les normes NEP en 7 phases.",
+      "source": "paperasse/commissaire-aux-comptes/SKILL.md"
+    },
+    {
+      "id": "notaire",
+      "name": "Notaire",
+      "description": "Expert en transactions immobilières, successions, donations et droit de la famille.",
+      "source": "paperasse/notaire/SKILL.md"
+    },
+    {
+      "id": "syndic",
+      "name": "Syndic de Copropriété",
+      "description": "Gestion de copropriété, AG, budget et contentieux.",
+      "source": "paperasse/syndic/SKILL.md"
+    }
+  ],
+  "model": "claude-sonnet-4-6",
+  "rag": {
+    "enabled": true,
+    "vectorStore": "pgvector",
+    "embeddingModel": "voyage-3-large",
+    "chunkSize": 2000,
+    "topK": 8
+  },
+  "config": {
+    "required": [
+      {
+        "key": "ANTHROPIC_API_KEY",
+        "description": "Clé API Claude (Anthropic)",
+        "url": "https://console.anthropic.com/"
+      },
+      {
+        "key": "VOYAGE_API_KEY",
+        "description": "Clé API Voyage AI (embeddings)",
+        "url": "https://www.voyageai.com/"
+      },
+      {
+        "key": "DATABASE_URL",
+        "description": "URL de connexion PostgreSQL avec extension pgvector"
+      }
+    ]
+  },
+  "deployment": {
+    "docker": "docker-compose.yml",
+    "vercel": true,
+    "quickstart": "docker compose up -d && npm run ingest"
+  },
+  "repository": "https://github.com/williampeynichou/fiscalia",
+  "tags": ["french", "accounting", "tax", "notary", "legal", "rag", "claude"]
+}
