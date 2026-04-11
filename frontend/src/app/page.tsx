@@ -4,6 +4,7 @@ import { Chat } from "@/components/chat/chat";
 import { Sidebar } from "@/components/chat/sidebar";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import styles from "./app-shell.module.css";
 
 export default async function HomePage() {
   const session = await auth();
@@ -11,9 +12,9 @@ export default async function HomePage() {
   if (!ownerId) redirect("/login");
 
   return (
-    <div style={{ display: "flex", height: "100dvh", overflow: "hidden" }}>
+    <div className={styles.shell}>
       <Sidebar />
-      <main style={{ flex: 1, overflow: "hidden" }}>
+      <main className={styles.main}>
         <Chat />
       </main>
     </div>

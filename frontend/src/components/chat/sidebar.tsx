@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { Conversation } from "@/db/schema";
+import styles from "./sidebar.module.css";
 
 export function Sidebar() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -11,7 +13,7 @@ export function Sidebar() {
 
   useEffect(() => {
     fetch("/api/conversations")
-      .then((r) => r.json())
+      .then((response) => response.json())
       .then(setConversations)
       .catch(() => {});
   }, [pathname]);
@@ -21,109 +23,61 @@ export function Sidebar() {
     : null;
 
   return (
-    <aside
-      style={{
-        width: "var(--sidebar-width)",
-        borderRight: "1px solid #e5e7eb",
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        flexShrink: 0,
-        background: "#f9fafb",
-      }}
-    >
-      <div
-        style={{
-          padding: "16px",
-          borderBottom: "1px solid #e5e7eb",
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-        }}
-      >
-        <span style={{ fontSize: "20px" }}>⚖️</span>
-        <span style={{ fontWeight: 600, fontSize: "15px" }}>Fiscalia</span>
+    <aside className={styles.sidebar}>
+      <div className={styles.brand}>
+        <div className={styles.brandMedia}>
+          <Image
+            src="/branding/fiscalia.png"
+            alt="Fiscalia"
+            width={72}
+            height={72}
+            className={styles.brandLogo}
+          />
+          <div className={styles.brandTextGroup}>
+            <span className={styles.brandText}>Fiscalia</span>
+            <span className={styles.brandMeta}>Cabinet numerique documentaire</span>
+          </div>
+        </div>
       </div>
 
-      <div style={{ padding: "12px 8px" }}>
+      <div className={styles.actions}>
         <button
+          type="button"
+          className={styles.primaryAction}
           onClick={() => router.push("/")}
-          style={{
-            width: "100%",
-            padding: "8px 12px",
-            borderRadius: "8px",
-            border: "1px dashed #d1d5db",
-            background: "transparent",
-            cursor: "pointer",
-            fontSize: "13px",
-            color: "#6b7280",
-            textAlign: "left",
-          }}
         >
-          + Nouvelle conversation
+          [ + NOUVEAU DOSSIER ]
         </button>
       </div>
 
-      <div style={{ flex: 1, overflowY: "auto", padding: "0 8px 8px" }}>
-        {conversations.length === 0 && (
-          <p
-            style={{
-              fontSize: "12px",
-              color: "#9ca3af",
-              textAlign: "center",
-              marginTop: "32px",
-              padding: "0 8px",
-            }}
-          >
-            Aucune conversation
-          </p>
+      <div className={styles.list}>
+        <div className={styles.listLabel}>Archives</div>
+        {conversations.length === 0 ? (
+          <p className={styles.emptyState}>Aucun dossier trouve.</p>
+        ) : (
+          conversations.map((conversation) => {
+            const isActive = currentId === conversation.id;
+            return (
+              <button
+                key={conversation.id}
+                type="button"
+                className={`${styles.item} ${isActive ? styles.itemActive : ""}`.trim()}
+                onClick={() => router.push(`/chat/${conversation.id}`)}
+              >
+                <span className={styles.itemMarker}>{">"}</span>
+                <span className={styles.itemTitle}>{conversation.title}</span>
+              </button>
+            );
+          })
         )}
-        {conversations.map((convo) => (
-          <button
-            key={convo.id}
-            onClick={() => router.push(`/chat/${convo.id}`)}
-            style={{
-              width: "100%",
-              padding: "8px 12px",
-              borderRadius: "8px",
-              border: "none",
-              background: currentId === convo.id ? "#e5e7eb" : "transparent",
-              cursor: "pointer",
-              fontSize: "13px",
-              textAlign: "left",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-              color: "#374151",
-              marginBottom: "2px",
-            }}
-          >
-            {convo.title}
-          </button>
-        ))}
       </div>
 
-      <div
-        style={{
-          padding: "12px 16px",
-          borderTop: "1px solid #e5e7eb",
-          fontSize: "11px",
-          color: "#9ca3af",
-        }}
-      >
-        <a
-          href="/api/auth/signout"
-          style={{
-            display: "block",
-            marginBottom: "8px",
-            color: "#6b7280",
-            textDecoration: "none",
-            fontSize: "12px",
-          }}
-        >
-          Se déconnecter
+      <div className={styles.footer}>
+        <a className={styles.signOut} href="/api/auth/signout">
+          [ DECONNEXION ]
         </a>
-        Alimenté par les skills Paperasse
+        <br />
+        SYS.v1.0 // PAPERASSE
       </div>
     </aside>
   );

@@ -12,6 +12,7 @@
     "@ai-sdk/anthropic": "^1.2.12",
     "@ai-sdk/react": "^1.2.12",
     "ai": "^4.3.16",
+    "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.41.0",
     "next": "15.3.1",
     "next-auth": "^4.24.13",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

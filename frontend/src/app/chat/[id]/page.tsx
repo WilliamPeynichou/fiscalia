@@ -5,6 +5,7 @@ import { conversations, messages } from "@/db/schema";
 import { and, eq, asc } from "drizzle-orm";
 import { auth } from "@/auth";
 import { notFound, redirect } from "next/navigation";
+import styles from "@/app/app-shell.module.css";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -39,9 +40,9 @@ export default async function ChatPage({ params }: PageProps) {
   }));
 
   return (
-    <div style={{ display: "flex", height: "100dvh", overflow: "hidden" }}>
+    <div className={styles.shell}>
       <Sidebar />
-      <main style={{ flex: 1, overflow: "hidden" }}>
+      <main className={styles.main}>
         <Chat conversationId={id} initialMessages={initialMessages} />
       </main>
     </div>

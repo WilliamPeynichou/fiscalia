@@ -1,0 +1,128 @@
+.message {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding: 18px 20px;
+  border: 1px dashed rgba(157, 148, 143, 0.35);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.12));
+  min-width: 0;
+}
+
+.label {
+  width: 100%;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.labelUser {
+  color: var(--text-muted);
+}
+
+.labelAssistant {
+  color: var(--text-main);
+}
+
+.body {
+  width: 100%;
+  padding: 8px 0;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.8;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.body p {
+  margin: 0 0 16px;
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.body li {
+  margin-bottom: 8px;
+}
+
+.body strong {
+  border-bottom: 1px solid var(--text-main);
+  font-weight: 700;
+}
+
+.inlineCode {
+  padding: 2px 6px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  font-size: 13px;
+}
+
+.codeBlock {
+  margin: 16px 0;
+  overflow: auto;
+  border: 1px dashed var(--text-main);
+  padding: 16px;
+  background: transparent;
+  white-space: pre-wrap;
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.tableWrap {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--text-main);
+  font-size: 13px;
+  min-width: 520px;
+}
+
+.th {
+  border: 1px solid var(--text-main);
+  background: var(--text-main);
+  color: var(--bg-pearl);
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.td {
+  border: 1px solid var(--text-main);
+  padding: 8px 12px;
+}
+
+.blockquote {
+  margin: 0 0 16px;
+  border-left: 4px solid var(--text-main);
+  padding: 8px 16px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .message {
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+
+  .body {
+    font-size: 13px;
+  }
+}

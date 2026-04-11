@@ -7,6 +7,7 @@ Ce chantier avait trois objectifs principaux :
 1. aligner `README.md` avec `docs/dev.md`,
 2. séparer clairement le mode `app web` du mode `agent autonome`,
 3. ajouter une authentification OAuth pour l'application web uniquement, sans introduire de base utilisateurs partagée avec le mode agent.
+4. Refonte UI/UX complète dans un style "minimalist write machine" (typewriter) basée sur la direction artistique.
 
 ## Ce qui a été modifié
 
@@ -67,6 +68,22 @@ Les pages et routes web ont ete securisees pour imposer une session utilisateur 
   - cree les conversations avec un `ownerId`,
   - verifie l'appartenance de la conversation,
   - recharge l'historique depuis la base avant d'appeler le LLM.
+
+### 4. Refonte UI/UX (Minimalist Write Machine)
+
+L'interface a été entièrement repensée pour correspondre à la direction artistique (logo) :
+
+- **Style global (`globals.css`)**
+  - Typographie : `Courier Prime` (monospace) pour un effet machine à écrire authentique.
+  - Fond : "Blanc nacré" (`#fcfbf9`) avec un subtil bruit (noise) SVG et des gradients radiaux très légers pour la texture.
+  - Couleurs : Contraste fort avec un texte charbon (`#1a1a1a`) et des bordures brutes.
+  - Scrollbar personnalisée et minimaliste.
+
+- **Composants repensés**
+  - **Login (`login/page.tsx`)** : Boîte minimaliste avec des accents aux coins, rappelant un document classifié.
+  - **Sidebar (`sidebar.tsx`)** : Bordures en pointillés, style terminal/dossier, boutons avec brackets `[ ]`.
+  - **Chat (`chat.tsx`)** : Disparition des bulles de discussion. L'interface ressemble à un terminal ou une feuille de papier. Curseur clignotant `_` pendant le chargement.
+  - **Messages (`message.tsx`)** : Texte brut préfixé par `[ REQUÊTE UTILISATEUR ]` et `[ RÉPONSE SYSTÈME ]`. Le markdown est stylisé de manière très brute (bordures simples, pas d'arrondis excessifs).
 
 ## Evolution du schema de donnees
 
