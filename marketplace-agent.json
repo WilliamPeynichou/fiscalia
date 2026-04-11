@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "type": "agent",
+  "id": "fiscalia",
+  "name": "Fiscalia",
+  "title": "Fiscalia",
+  "version": "0.1.0",
+  "description": "Agent IA autonome specialise en bureaucratie francaise : comptabilite, fiscalite, notariat, commissariat aux comptes et copropriete.",
+  "author": "William Peynichou",
+  "license": "MIT",
+  "language": "fr",
+  "country": "FR",
+  "repository": "https://github.com/williampeynichou/fiscalia",
+  "model": "claude-sonnet-4-6",
+  "capabilities": [
+    "rag",
+    "document-grounded-answering",
+    "multi-domain-french-compliance-assistance"
+  ],
+  "domains": [
+    "comptabilite",
+    "fiscalite",
+    "droit-notarial",
+    "commissariat-aux-comptes",
+    "copropriete"
+  ],
+  "skills": [
+    {
+      "id": "comptable",
+      "name": "Comptable",
+      "description": "Expert-comptable specialise en PCG, TVA, IS, cloture annuelle et liasse fiscale.",
+      "path": "paperasse/comptable/SKILL.md"
+    },
+    {
+      "id": "controleur-fiscal",
+      "name": "Controleur Fiscal",
+      "description": "Simule un controle fiscal DGFIP sur 8 axes d'analyse.",
+      "path": "paperasse/controleur-fiscal/SKILL.md"
+    },
+    {
+      "id": "commissaire-aux-comptes",
+      "name": "Commissaire aux Comptes",
+      "description": "Audit legal selon les normes NEP en 7 phases.",
+      "path": "paperasse/commissaire-aux-comptes/SKILL.md"
+    },
+    {
+      "id": "notaire",
+      "name": "Notaire",
+      "description": "Expert en transactions immobilieres, successions, donations et droit de la famille.",
+      "path": "paperasse/notaire/SKILL.md"
+    },
+    {
+      "id": "syndic",
+      "name": "Syndic de Copropriete",
+      "description": "Gestion de copropriete, AG, budget et contentieux.",
+      "path": "paperasse/syndic/SKILL.md"
+    }
+  ],
+  "knowledge_base": {
+    "type": "rag",
+    "source_dir": "paperasse",
+    "supported_file_types": [
+      ".md",
+      ".json"
+    ],
+    "embedding_model": "voyage-3-large",
+    "vector_store": "pgvector",
+    "chunk_size": 2000,
+    "top_k": 8,
+    "distance": "cosine"
+  },
+  "environment": {
+    "required": [
+      {
+        "key": "ANTHROPIC_API_KEY",
+        "description": "Cle API Claude pour la generation des reponses"
+      },
+      {
+        "key": "VOYAGE_API_KEY",
+        "description": "Cle API Voyage AI pour la generation des embeddings"
+      },
+      {
+        "key": "DATABASE_URL",
+        "description": "URL PostgreSQL avec extension pgvector"
+      }
+    ]
+  },
+  "runtime": {
+    "mode": "standalone",
+    "frontend_required": false,
+    "web_auth_required": false
+  },
+  "quickstart": [
+    "cp .env.example .env",
+    "docker compose up postgres -d",
+    "npm run migrate",
+    "npm run ingest"
+  ],
+  "tags": [
+    "france",
+    "accounting",
+    "tax",
+    "notary",
+    "legal",
+    "rag",
+    "claude",
+    "pgvector"
+  ]
+}

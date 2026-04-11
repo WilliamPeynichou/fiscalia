@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "type": "autonomous-rag-agent",
+  "id": "fiscalia-agent",
+  "name": "Fiscalia Agent",
+  "version": "0.1.0",
+  "language": "fr",
+  "description": "Agent IA autonome specialise en bureaucratie francaise, alimente par Paperasse via un pipeline RAG PostgreSQL + pgvector.",
+  "repository": "https://github.com/williampeynichou/fiscalia",
+  "entrypoint": {
+    "kind": "manifest",
+    "file": "fiscalia-agent.json"
+  },
+  "agent": {
+    "mode": "standalone",
+    "model": "claude-sonnet-4-6",
+    "responseLanguage": "fr",
+    "systemPrompt": "Tu es Fiscalia, un agent IA expert en bureaucratie francaise. Tu reponds exclusivement en francais, avec clarte, rigueur, prudence et professionnalisme. Tu aides sur la comptabilite, la fiscalite, le droit notarial, le commissariat aux comptes et la gestion de copropriete. Tu t'appuies prioritairement sur la base de connaissances indexee depuis Paperasse. Si le contexte RAG est insuffisant, tu le dis clairement. Tu ne pretends jamais disposer d'une certitude juridique ou fiscale quand elle n'existe pas. Tu proposes de consulter un professionnel qualifie pour les cas engages, sensibles ou complexes.",
+    "capabilities": [
+      "rag",
+      "multi-skill-routing",
+      "french-legal-and-accounting-assistance",
+      "document-grounded-answering"
+    ]
+  },
+  "domains": [
+    "comptabilite",
+    "fiscalite",
+    "droit-notarial",
+    "commissariat-aux-comptes",
+    "copropriete"
+  ],
+  "skills": [
+    {
+      "id": "comptable",
+      "name": "Comptable",
+      "description": "Expert-comptable specialise en PCG, TVA, IS, cloture annuelle et liasse fiscale.",
+      "source": "paperasse/comptable/SKILL.md"
+    },
+    {
+      "id": "controleur-fiscal",
+      "name": "Controleur Fiscal",
+      "description": "Simule un controle fiscal DGFIP sur 8 axes d'analyse.",
+      "source": "paperasse/controleur-fiscal/SKILL.md"
+    },
+    {
+      "id": "commissaire-aux-comptes",
+      "name": "Commissaire aux Comptes",
+      "description": "Audit legal selon les normes NEP en 7 phases.",
+      "source": "paperasse/commissaire-aux-comptes/SKILL.md"
+    },
+    {
+      "id": "notaire",
+      "name": "Notaire",
+      "description": "Expert en transactions immobilieres, successions, donations et droit de la famille.",
+      "source": "paperasse/notaire/SKILL.md"
+    },
+    {
+      "id": "syndic",
+      "name": "Syndic de Copropriete",
+      "description": "Gestion de copropriete, AG, budget et contentieux.",
+      "source": "paperasse/syndic/SKILL.md"
+    }
+  ],
+  "knowledgeBase": {
+    "sourceDirectory": "paperasse",
+    "fileTypes": [
+      ".md",
+      ".json"
+    ],
+    "chunking": {
+      "markdownStrategy": "section-level-2",
+      "jsonStrategy": "logical-entry",
+      "maxChunkSize": 2000
+    },
+    "embeddings": {
+      "provider": "voyage-ai",
+      "model": "voyage-3-large",
+      "dimensions": 1024
+    },
+    "retrieval": {
+      "store": "pgvector",
+      "topK": 8,
+      "distance": "cosine"
+    }
+  },
+  "runtime": {
+    "database": {
+      "engine": "postgresql",
+      "extension": "pgvector",
+      "urlEnv": "DATABASE_URL"
+    },
+    "scripts": {
+      "migrate": "npm run migrate",
+      "ingest": "npm run ingest"
+    },
+    "docker": {
+      "composeFile": "docker-compose.yml",
+      "quickstart": [
+        "docker compose up postgres -d",
+        "npm run migrate",
+        "npm run ingest"
+      ]
+    }
+  },
+  "requiredEnv": [
+    {
+      "key": "ANTHROPIC_API_KEY",
+      "description": "Cle API Claude (generation)"
+    },
+    {
+      "key": "VOYAGE_API_KEY",
+      "description": "Cle API Voyage AI (embeddings)"
+    },
+    {
+      "key": "DATABASE_URL",
+      "description": "URL PostgreSQL avec pgvector"
+    }
+  ],
+  "usage": {
+    "importable": true,
+    "frontendIndependent": true,
+    "webAuthRequired": false,
+    "notes": [
+      "Ce fichier decrit uniquement le mode agent autonome.",
+      "Il n'inclut ni frontend Next.js, ni auth web, ni UI.",
+      "Le dossier paperasse doit etre present et indexe pour utiliser le RAG."
+    ]
+  }
+}
