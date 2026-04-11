@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Fiscalia — Agent IA Bureaucratie Française",
   description:
     "Agent IA spécialisé en comptabilité, fiscalité, droit notarial, commissariat aux comptes et gestion de copropriété.",
+  icons: {
+    icon: "/branding/heart-book.svg",
+  },
 };
 
 export default function RootLayout({

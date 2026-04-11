@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -15,8 +16,8 @@ interface ChatProps {
 const suggestions = [
   "Quels sont les taux de TVA en France ?",
   "Comment calculer l'IS d'une SASU ?",
-  "Quelles sont les etapes d'une succession ?",
-  "Comment convoquer une AG de copropriete ?",
+  "Quelles sont les étapes d'une succession ?",
+  "Comment convoquer une AG de copropriété ?",
 ];
 
 export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
@@ -24,6 +25,7 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [convoId, setConvoId] = useState(conversationId);
+  const pendingConvoId = useRef<string | null>(null);
 
   const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
     api: "/api/chat",
@@ -37,7 +39,13 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
       const newId = response.headers.get("X-Conversation-Id");
       if (newId && !convoId) {
         setConvoId(newId);
-        router.replace(`/chat/${newId}`, { scroll: false });
+        pendingConvoId.current = newId;
+      }
+    },
+    onFinish: () => {
+      if (pendingConvoId.current) {
+        router.replace(`/chat/${pendingConvoId.current}`, { scroll: false });
+        pendingConvoId.current = null;
       }
     },
   });
@@ -66,27 +74,28 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
     <div className={styles.root}>
       <div className={styles.header}>
         <span className={styles.headerTitle}>
-          {isEmpty ? "NOUVEAU DOSSIER" : "DOSSIER ACTIF"}
+          {isEmpty ? "Nouvelle conversation" : "Conversation en cours"}
         </span>
-        <span className={styles.headerStatus}>
-          STATUT: {isLoading ? "TRAITEMENT..." : "EN ATTENTE"}
-        </span>
+        {isLoading && (
+          <span className={styles.headerStatus}>
+            <span className={styles.statusDot} />
+            En cours…
+          </span>
+        )}
       </div>
 
       <div className={styles.content}>
         {isEmpty ? (
           <div className={styles.emptyState}>
-            <h2 className={styles.emptyTitle}>SYSTEME EXPERT BUREAUCRATIQUE</h2>
+            <h2 className={styles.emptyTitle}>Par où commencer ?</h2>
             <p className={styles.emptyText}>
-              Veuillez soumettre votre requete. Domaines d'expertise :
-              <br />- Comptabilite et fiscalite
-              <br />- Droit notarial
-              <br />- Commissariat aux comptes
-              <br />- Gestion de copropriete
+              Posez votre question sur la comptabilité, la fiscalité, le droit
+              notarial, le commissariat aux comptes ou la gestion de
+              copropriété.
             </p>
 
             <div className={styles.suggestions}>
-              <div className={styles.suggestionsLabel}>Requetes suggerees</div>
+              <div className={styles.suggestionsLabel}>Essayer</div>
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion}
@@ -94,7 +103,7 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
                   className={styles.suggestionButton}
                   onClick={() => onSuggestionClick(suggestion)}
                 >
-                  {`> ${suggestion}`}
+                  {suggestion}
                 </button>
               ))}
             </div>
@@ -106,7 +115,14 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
             ))}
             {isLoading && (
               <div className={styles.loader}>
-                <span className={styles.cursor}>_</span>
+                <Image
+                  src="/branding/heart-book.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className={styles.loaderIcon}
+                />
+                Fiscalia réfléchit…
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -117,12 +133,11 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
       <div className={styles.footer}>
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.inputRow}>
-            <span className={styles.prompt}>{">"}</span>
             <textarea
               ref={textareaRef}
               className={styles.textarea}
               value={input}
-              placeholder="ENTREZ VOTRE REQUETE..."
+              placeholder="Posez votre question…"
               rows={1}
               onChange={(event) => {
                 handleInputChange(event as unknown as React.ChangeEvent<HTMLInputElement>);
@@ -139,14 +154,14 @@ export function Chat({ conversationId, initialMessages = [] }: ChatProps) {
 
           <div className={styles.actions}>
             <p className={styles.helper}>
-              Appuyez sur Entree pour soumettre. Maj+Entree pour un saut de ligne.
+              Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne
             </p>
             <button
               type="submit"
               className={styles.submit}
               disabled={isLoading || !input.trim()}
             >
-              [ EXECUTER ]
+              Envoyer
             </button>
           </div>
         </form>

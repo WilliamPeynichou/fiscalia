@@ -4,9 +4,8 @@
   height: 100%;
   flex-shrink: 0;
   flex-direction: column;
-  border-right: 1px dashed var(--border-color);
-  background: linear-gradient(180deg, var(--surface-strong), rgba(255, 255, 255, 0.12));
-  backdrop-filter: blur(4px);
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-pearl);
   min-width: 0;
 }
 
@@ -14,8 +13,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: var(--space-6) var(--space-4);
-  border-bottom: 1px dashed var(--border-color);
+  padding: var(--space-5, 20px) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .brandMedia {
@@ -27,7 +26,7 @@
 }
 
 .brandLogo {
-  width: 72px;
+  width: 52px;
   height: auto;
   flex-shrink: 0;
   object-fit: contain;
@@ -39,55 +38,57 @@
 
 .brandText {
   display: block;
-  font-size: 18px;
+  font-family: var(--font-brand);
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .brandMeta {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
   color: var(--text-soft);
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .actions {
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .primaryAction {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--text-main);
+  padding: 9px 14px;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-main);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+  text-align: left;
 }
 
 .primaryAction:hover {
-  background: var(--text-main);
-  color: var(--bg-pearl);
+  border-color: var(--text-main);
+  background: rgba(26, 26, 26, 0.03);
 }
 
 .list {
   flex: 1;
   overflow-y: auto;
-  padding: 0 var(--space-4) var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4);
   min-width: 0;
 }
 
 .listLabel {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 10px;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.1em;
 }
 
 .emptyState {
@@ -98,26 +99,35 @@
 }
 
 .item {
-  display: grid;
-  grid-template-columns: 12px minmax(0, 1fr);
+  display: flex;
+  align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 9px 0;
+  padding: 8px 0;
   border: none;
   background: transparent;
   color: var(--text-muted);
   text-align: left;
   cursor: pointer;
   font-size: 13px;
+  transition: color 0.15s ease;
+}
+
+.item:hover {
+  color: var(--text-main);
 }
 
 .itemActive {
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .itemMarker {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
   opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
 .itemActive .itemMarker {
@@ -128,20 +138,22 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
+  min-width: 0;
 }
 
 .footer {
   padding: var(--space-4);
-  border-top: 1px dashed var(--border-color);
+  border-top: 1px solid var(--border-color);
   color: var(--text-muted);
   font-size: 11px;
 }
 
 .signOut {
   display: inline-block;
-  margin-bottom: 12px;
   color: var(--text-main);
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -151,7 +163,7 @@
     width: 100%;
     height: auto;
     border-right: none;
-    border-bottom: 1px dashed var(--border-color);
+    border-bottom: 1px solid var(--border-color);
   }
 
   .brand {
@@ -159,7 +171,7 @@
   }
 
   .brandLogo {
-    width: 56px;
+    width: 42px;
   }
 
   .actions {
@@ -167,7 +179,7 @@
   }
 
   .list {
-    max-height: 180px;
+    max-height: 160px;
   }
 }
 
@@ -181,7 +193,7 @@
   }
 
   .brandLogo {
-    width: 48px;
+    width: 36px;
   }
 
   .brandMeta {
@@ -193,11 +205,6 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-  }
-
-  .signOut {
-    margin-bottom: 0;
-    flex-shrink: 0;
   }
 
   .itemTitle {

@@ -29,13 +29,13 @@ export function Sidebar() {
           <Image
             src="/branding/fiscalia.png"
             alt="Fiscalia"
-            width={72}
-            height={72}
+            width={52}
+            height={52}
             className={styles.brandLogo}
           />
           <div className={styles.brandTextGroup}>
-            <span className={styles.brandText}>Fiscalia</span>
-            <span className={styles.brandMeta}>Cabinet numerique documentaire</span>
+            <span className={styles.brandText}>fiscalia</span>
+            <span className={styles.brandMeta}>Votre agent administratif</span>
           </div>
         </div>
       </div>
@@ -46,14 +46,14 @@ export function Sidebar() {
           className={styles.primaryAction}
           onClick={() => router.push("/")}
         >
-          [ + NOUVEAU DOSSIER ]
+          + Nouvelle conversation
         </button>
       </div>
 
       <div className={styles.list}>
-        <div className={styles.listLabel}>Archives</div>
+        <div className={styles.listLabel}>Conversations</div>
         {conversations.length === 0 ? (
-          <p className={styles.emptyState}>Aucun dossier trouve.</p>
+          <p className={styles.emptyState}>Pas encore de conversation.</p>
         ) : (
           conversations.map((conversation) => {
             const isActive = currentId === conversation.id;
@@ -64,7 +64,13 @@ export function Sidebar() {
                 className={`${styles.item} ${isActive ? styles.itemActive : ""}`.trim()}
                 onClick={() => router.push(`/chat/${conversation.id}`)}
               >
-                <span className={styles.itemMarker}>{">"}</span>
+                <Image
+                  src="/branding/heart-book.svg"
+                  alt=""
+                  width={12}
+                  height={12}
+                  className={styles.itemMarker}
+                />
                 <span className={styles.itemTitle}>{conversation.title}</span>
               </button>
             );
@@ -74,10 +80,8 @@ export function Sidebar() {
 
       <div className={styles.footer}>
         <a className={styles.signOut} href="/api/auth/signout">
-          [ DECONNEXION ]
+          Se déconnecter
         </a>
-        <br />
-        SYS.v1.0 // PAPERASSE
       </div>
     </aside>
   );

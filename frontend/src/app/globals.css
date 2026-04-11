@@ -1,21 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --bg-pearl: #fcfbf9;
-  --bg-pearl-strong: #f7f3ee;
-  --bg-paper: rgba(255, 255, 255, 0.72);
-  --bg-paper-soft: rgba(255, 255, 255, 0.4);
-  --surface-soft: rgba(255, 255, 255, 0.28);
-  --surface-strong: rgba(255, 255, 255, 0.58);
+  --bg-pearl: #fbf9f5;
+  --bg-paper: rgba(255, 255, 255, 0.82);
   --text-main: #1a1a1a;
   --text-muted: #666666;
-  --text-soft: #857b76;
-  --border-color: #d1cdca;
-  --border-strong: #9d948f;
-  --shadow-soft: 0 10px 30px rgba(37, 30, 25, 0.04);
-  --radius-sm: 10px;
-  --radius-md: 18px;
+  --text-soft: #8a8076;
+  --border-color: #e0d9d0;
+  --border-strong: #1a1a1a;
+  --shadow-soft: 0 8px 32px rgba(26, 21, 16, 0.06);
+  --shadow-card: 0 24px 60px rgba(26, 21, 16, 0.08);
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -23,9 +22,10 @@
   --space-8: 32px;
   --space-10: 40px;
   --content-width: 880px;
-  --sidebar-width: 320px;
+  --sidebar-width: 300px;
   --font-brand: "Comfortaa", system-ui, sans-serif;
   --font-body: "Comfortaa", system-ui, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
 }
 
 * {
@@ -40,31 +40,12 @@ body {
 
 body {
   background-color: var(--bg-pearl);
-  background-image:
-    radial-gradient(circle at top left, rgba(226, 213, 196, 0.35), transparent 28%),
-    radial-gradient(circle at top right, rgba(216, 226, 231, 0.3), transparent 24%),
-    radial-gradient(circle at bottom left, rgba(233, 222, 226, 0.25), transparent 22%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.018'/%3E%3C/svg%3E");
   color: var(--text-main);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0) 22%,
-      rgba(28, 23, 20, 0.018) 100%
-    );
-  opacity: 0.9;
 }
 
 a {
@@ -106,7 +87,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-brand);
+  font-family: var(--font-editorial);
 }
 
 ::-webkit-scrollbar {
@@ -119,9 +100,9 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(157, 148, 143, 0.65);
+  background: rgba(26, 26, 26, 0.2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-main);
+  background: rgba(26, 26, 26, 0.45);
 }

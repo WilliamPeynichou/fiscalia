@@ -98,23 +98,18 @@ export function RegisterForm() {
   return (
     <main className={styles.page}>
       <section className={styles.card}>
-        <span className={`${styles.corner} ${styles.cornerTopLeft}`} />
-        <span className={`${styles.corner} ${styles.cornerTopRight}`} />
-        <span className={`${styles.corner} ${styles.cornerBottomLeft}`} />
-        <span className={`${styles.corner} ${styles.cornerBottomRight}`} />
-
         <header className={styles.header}>
           <div className={styles.logoWrap}>
             <Image
               src="/branding/fiscalia.png"
               alt="Fiscalia"
-              width={156}
-              height={156}
+              width={120}
+              height={120}
               className={styles.logo}
               priority
             />
           </div>
-          <div className={styles.kicker}>Cabinet numerique documentaire</div>
+          <div className={styles.kicker}>Votre agent administratif</div>
           <h1 className={styles.title}>Creer un compte</h1>
           <p className={styles.description}>
             Ouvrez un espace personnel securise pour retrouver vos conversations
@@ -243,7 +238,7 @@ export function RegisterForm() {
                     requirement.valid ? styles.checkItemValid : ""
                   }`}
                 >
-                  {requirement.valid ? "[OK]" : "[..]"} {requirement.label}
+                  {requirement.valid ? "✓" : "·"} {requirement.label}
                 </li>
               ))}
             </ul>
@@ -252,7 +247,7 @@ export function RegisterForm() {
           {error ? <div className={styles.error}>{error}</div> : null}
 
           <button type="submit" className={styles.submit} disabled={loading}>
-            {loading ? "[ CREATION EN COURS ]" : "[ CREER MON COMPTE ]"}
+            {loading ? "Création en cours…" : "Créer mon compte"}
           </button>
         </form>
 

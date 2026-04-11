@@ -11,11 +11,11 @@ export function ChatMessage({ message }: MessageProps) {
   const isUser = message.role === "user";
 
   return (
-    <div className={styles.message}>
-      <div
-        className={`${styles.label} ${isUser ? styles.labelUser : styles.labelAssistant}`}
-      >
-        {isUser ? "[ REQUETE UTILISATEUR ]" : "[ REPONSE SYSTEME ]"}
+    <div
+      className={`${styles.message} ${isUser ? styles.messageUser : styles.messageAssistant}`}
+    >
+      <div className={`${styles.label} ${isUser ? styles.labelUser : styles.labelAssistant}`}>
+        {isUser ? "Vous" : "Fiscalia"}
       </div>
 
       <div className={styles.body}>
